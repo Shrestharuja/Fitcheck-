@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitCheck Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;scroll-behavior:smooth;}
+
+body{
+background:linear-gradient(to bottom,#fff1f2,#fdf2f8,#ffffff);
+color:#3b2f35;
+line-height:1.6;
+}
+
+header{
+min-height:100vh;
+background:
+linear-gradient(rgba(60,20,40,.65),rgba(190,24,93,.45)),
+url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80")
+center/cover no-repeat;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px;
+}
+
+header h1{
+font-size:4.8rem;
+margin-bottom:15px;
+letter-spacing:2px;
+}
+
+header p{
+font-size:1.3rem;
+max-width:850px;
+margin:auto;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 34px;
+background:#f9a8d4;
+color:#831843;
+text-decoration:none;
+border-radius:35px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+background:white;
+transform:scale(1.07);
+}
+
+nav{
+background:#831843;
+padding:15px;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 16px rgba(0,0,0,.25);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:16px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{color:#f9a8d4;}
+
+section{
+max-width:1180px;
+margin:35px auto;
+padding:65px 25px;
+background:rgba(255,255,255,.92);
+border-radius:28px;
+box-shadow:0 10px 30px rgba(80,50,70,.13);
+}
+
+h2{
+text-align:center;
+color:#9d174d;
+font-size:2.7rem;
+margin-bottom:20px;
+}
+
+.intro{
+text-align:center;
+max-width:900px;
+margin:auto;
+font-size:1.08rem;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+margin-top:35px;
+}
+
+.card{
+background:#fff7fb;
+padding:25px;
+border-radius:22px;
+box-shadow:0 8px 22px rgba(80,50,70,.13);
+border-top:6px solid #ec4899;
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 14px 28px rgba(80,50,70,.22);
+}
+
+.card h3{
+color:#9d174d;
+margin-bottom:10px;
+}
+
+.two-column{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+}
+
+.two-column img{
+width:100%;
+height:370px;
+object-fit:cover;
+border-radius:28px;
+box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+
+.open-btn{
+width:100%;
+margin-top:15px;
+padding:15px;
+background:#9d174d;
+color:white;
+border:none;
+border-radius:14px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.open-btn:hover{background:#db2777;}
+
+.panel{
+display:none;
+background:#fdf2f8;
+padding:22px;
+border-radius:18px;
+margin-top:15px;
+border:1px solid #fbcfe8;
+}
+
+textarea,input,select{
+width:100%;
+padding:13px;
+margin:10px 0;
+border:1px solid #f9a8d4;
+border-radius:12px;
+background:#fffdfd;
+}
+
+button{
+background:#9d174d;
+color:white;
+border:none;
+padding:12px 24px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{background:#db2777;}
+
+.result-box{
+margin-top:20px;
+padding:22px;
+background:#fff;
+border-radius:18px;
+box-shadow:0 8px 22px rgba(80,50,70,.13);
+display:none;
+}
+
+.result-box h3{
+color:#9d174d;
+}
+
+.highlight{
+background:linear-gradient(135deg,#831843,#db2777);
+color:white;
+text-align:center;
+}
+
+.highlight h2{color:#fce7f3;}
+
+.outfit-board{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+margin-top:25px;
+}
+
+.saved-item{
+background:white;
+padding:18px;
+border-radius:18px;
+box-shadow:0 6px 18px rgba(80,50,70,.14);
+border-left:6px solid #ec4899;
+}
+
+.delete-btn{background:#b91c1c;margin-top:10px;}
+
+.tip{
+background:#fff0f6;
+border-left:6px solid #ec4899;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(45px);
+transition:all .8s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+background:#3b0a25;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:35px;
+}
+
+@media(max-width:800px){
+header h1{font-size:3rem;}
+.two-column{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<h1>FitCheck Studio</h1>
+<p>A positive outfit helper that helps you choose clothes based on style, comfort, occasion, colors, and confidence.</p>
+<a href="#checker" class="btn">Check Your Outfit</a>
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#checker">Outfit Checker</a></li>
+<li><a href="#upload">Photo Plan</a></li>
+<li><a href="#tips">Style Tips</a></li>
+<li><a href="#planner">Outfit Planner</a></li>
+<li><a href="#saved">Saved Looks</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section id="about" class="reveal">
+<h2>About FitCheck Studio</h2>
+<div class="two-column">
+<div>
+<p>
+FitCheck Studio is a style decision website that helps users think about outfits in a positive way.
+Instead of judging appearance, it focuses on confidence, comfort, occasion, color harmony, and personal style.
+</p>
+<br>
+<p>
+Users can describe an outfit, choose the occasion, select style preferences, and get a friendly recommendation.
+The goal is to help people feel confident and comfortable in what they wear.
+</p>
+</div>
+<img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80" alt="Fashion">
+</div>
+</section>
+
+<section id="checker" class="reveal">
+<h2>Outfit Checker</h2>
+<p class="intro">Answer a few questions and get a friendly outfit suggestion.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Describe Your Outfit</h3>
+<input type="text" id="outfitName" placeholder="Example: black dress with white sneakers">
+<select id="occasion">
+<option value="">Choose occasion</option>
+<option>Class</option>
+<option>Party</option>
+<option>Dinner</option>
+<option>Interview</option>
+<option>Casual Day</option>
+<option>Presentation</option>
+</select>
+
+<select id="comfort">
+<option value="">Comfort level</option>
+<option>Very Comfortable</option>
+<option>Okay Comfortable</option>
+<option>Not Comfortable</option>
+</select>
+
+<select id="style">
+<option value="">Your style goal</option>
+<option>Classy</option>
+<option>Casual</option>
+<option>Elegant</option>
+<option>Cute</option>
+<option>Professional</option>
+<option>Trendy</option>
+</select>
+
+<select id="color">
+<option value="">Color feeling</option>
+<option>Soft Colors</option>
+<option>Bold Colors</option>
+<option>Neutral Colors</option>
+<option>Dark Colors</option>
+<option>Bright Colors</option>
+</select>
+
+<button onclick="checkOutfit()">Check Outfit</button>
+</div>
+
+<div class="card">
+<h3>Extra Notes</h3>
+<p>Write anything you are unsure about, like shoes, bag, jacket, or accessories.</p>
+<textarea id="notes" rows="10" placeholder="Example: I am not sure if the shoes match..."></textarea>
+</div>
+
+</div>
+
+<div class="result-box" id="resultBox">
+<h3>Your FitCheck Result</h3>
+<p id="fitResult"></p>
+<br>
+<button onclick="saveOutfit()">Save This Look</button>
+</div>
+</section>
+
+<section id="upload" class="reveal">
+<h2>Outfit Photo Plan</h2>
+<p class="intro">This section is designed like a photo upload planner. You can write what photo you would add and what you want to compare.</p>
+
+<div class="grid">
+<div class="card">
+<h3>Photo Idea</h3>
+<p>Write the outfit photo you want to check.</p>
+<button class="open-btn" onclick="togglePanel('photoPanel')">Open Photo Notes</button>
+<div class="panel" id="photoPanel">
+<input type="text" placeholder="Photo name or outfit idea">
+<textarea rows="6" placeholder="Describe the photo: dress color, shoes, bag, hairstyle, occasion..."></textarea>
+<button>Save Photo Notes</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Compare Two Looks</h3>
+<p>Write two outfits and compare which one feels better for the occasion.</p>
+<button class="open-btn" onclick="togglePanel('comparePanel')">Open Compare Notes</button>
+<div class="panel" id="comparePanel">
+<textarea rows="8" placeholder="Outfit 1:&#10;Outfit 2:&#10;Which one feels more comfortable and confident?"></textarea>
+<button>Save Compare Notes</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tips" class="reveal">
+<h2>Positive Style Tips</h2>
+<p class="intro">Simple tips to help you style outfits with confidence.</p>
+
+<div class="grid">
+<div class="card tip">
+<h3>Match the Occasion</h3>
+<p>Choose an outfit based on where you are going. A presentation may need a different style than a casual day.</p>
+</div>
+
+<div class="card tip">
+<h3>Comfort Comes First</h3>
+<p>If you feel comfortable, you will usually feel more confident too.</p>
+</div>
+
+<div class="card tip">
+<h3>Use Accessories</h3>
+<p>A bag, earrings, necklace, scarf, or jacket can make a simple outfit feel complete.</p>
+</div>
+
+<div class="card tip">
+<h3>Balance Colors</h3>
+<p>If the outfit has bold colors, neutral shoes or accessories can help balance the look.</p>
+</div>
+
+<div class="card tip">
+<h3>Try Layers</h3>
+<p>A cardigan, blazer, denim jacket, or coat can change the whole outfit mood.</p>
+</div>
+
+<div class="card tip">
+<h3>Confidence Is Key</h3>
+<p>The best outfit is one that fits your personality and makes you feel good wearing it.</p>
+</div>
+</div>
+</section>
+
+<section id="planner" class="reveal">
+<h2>Weekly Outfit Planner</h2>
+<p class="intro">Click each box and plan outfits for different days or events.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Class Outfit</h3>
+<button class="open-btn" onclick="togglePanel('classPanel')">Open Class Plan</button>
+<div class="panel" id="classPanel">
+<textarea rows="6" placeholder="Example: jeans, sweater, sneakers, tote bag..."></textarea>
+<button>Save Class Outfit</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Presentation Outfit</h3>
+<button class="open-btn" onclick="togglePanel('presentationPanel')">Open Presentation Plan</button>
+<div class="panel" id="presentationPanel">
+<textarea rows="6" placeholder="Example: blazer, simple top, trousers, flats..."></textarea>
+<button>Save Presentation Outfit</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Weekend Outfit</h3>
+<button class="open-btn" onclick="togglePanel('weekendPanel')">Open Weekend Plan</button>
+<div class="panel" id="weekendPanel">
+<textarea rows="6" placeholder="Example: dress, cardigan, boots, small bag..."></textarea>
+<button>Save Weekend Outfit</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="highlight reveal">
+<h2>Why FitCheck Studio Helps</h2>
+<p>
+FitCheck Studio helps users make outfit decisions in a kind and practical way.
+It focuses on confidence, comfort, personal style, and the occasion instead of criticism.
+</p>
+</section>
+
+<section id="saved" class="reveal">
+<h2>Saved Looks</h2>
+<p class="intro">Your saved outfit ideas will appear here.</p>
+
+<div id="savedLooks" class="outfit-board"></div>
+</section>
+
+<section id="contact" class="reveal">
+<h2>Contact</h2>
+<p class="intro">Have a style idea or suggestion? Share it below.</p>
+<br>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="6" placeholder="Your Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 FitCheck Studio | Designed by Ruja</p>
+</footer>
+
+<script>
+let lastOutfit = "";
+
+function togglePanel(id){
+let panel=document.getElementById(id);
+panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+function checkOutfit(){
+let outfit=document.getElementById("outfitName").value;
+let occasion=document.getElementById("occasion").value;
+let comfort=document.getElementById("comfort").value;
+let style=document.getElementById("style").value;
+let color=document.getElementById("color").value;
+let notes=document.getElementById("notes").value;
+
+if(outfit==="" || occasion==="" || comfort==="" || style==="" || color===""){
+alert("Please fill out the outfit, occasion, comfort, style, and color fields.");
+return;
+}
+
+let message = "";
+
+message += "Your outfit idea is: " + outfit + ". ";
+
+if(comfort === "Very Comfortable"){
+message += "This is a strong choice because comfort supports confidence. ";
+}else if(comfort === "Okay Comfortable"){
+message += "This outfit can work, but you may want to adjust one detail to feel fully comfortable. ";
+}else{
+message += "You may want to change one piece so the outfit feels easier to wear. ";
+}
+
+message += "For a " + occasion + ", the " + style + " style goal can work well. ";
+
+if(color === "Neutral Colors"){
+message += "Neutral colors are easy to style and look polished. ";
+}else if(color === "Bold Colors" || color === "Bright Colors"){
+message += "Since the colors stand out, simple accessories can help balance the outfit. ";
+}else if(color === "Dark Colors"){
+message += "Dark colors can look classy and confident. Adding a small accessory can brighten the look. ";
+}else{
+message += "Soft colors can create a calm and pretty style. ";
+}
+
+if(notes !== ""){
+message += "Based on your note, think about matching shoes, bag, or jacket with the main color of the outfit. ";
+}
+
+message += "Final suggestion: wear it if it feels like your style and makes you feel confident.";
+
+document.getElementById("fitResult").innerHTML = message;
+document.getElementById("resultBox").style.display = "block";
+
+lastOutfit = outfit + " for " + occasion + " - " + style;
+}
+
+function saveOutfit(){
+if(lastOutfit===""){
+alert("Check an outfit first before saving.");
+return;
+}
+
+let board=document.getElementById("savedLooks");
+let div=document.createElement("div");
+div.className="saved-item";
+div.innerHTML=`
+<h3>${lastOutfit}</h3>
+<p>Saved as a possible outfit idea.</p>
+<button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>
+`;
+board.appendChild(div);
+}
+
+const reveals=document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll",()=>{
+reveals.forEach((section)=>{
+let top=section.getBoundingClientRect().top;
+let windowHeight=window.innerHeight;
+if(top < windowHeight - 100){
+section.classList.add("active");
+}
+});
+});
+</script>
+
+</body>
+</html>
